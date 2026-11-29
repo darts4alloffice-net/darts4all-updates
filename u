@@ -1,0 +1,7 @@
+#!/bin/sh
+# darts4all Upgrade – Einstieg. Aufruf am Board:  curl -L https://updates.darts4all.net/u | bash
+f=/tmp/darts4all-upgrade.sh
+echo "darts4all Upgrade wird geladen ..."
+curl -fsSL --proto '=https' -m 120 -o "$f" "https://updates.darts4all.net/start/darts4all-upgrade.sh" || { echo "Keine Verbindung zu darts4all. Ist das Board im Internet?"; exit 1; }
+echo "Das Upgrade-Fenster oeffnet sich. Dieses Fenster bitte offen lassen."
+exec bash "$f" --fenster < /dev/null
