@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>darts4all Upgrade</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0c0c1d;--card:#17172f;--line:#2b2b4f;--fg:#f5f5f9;--mut:#a4a4c4;--pri:#7168f3;--pri2:#5248e5;--ok:#34d399;--cap:#8f8ad9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(180deg,#1d1a4a 0,#0c0c1d 520px);background-repeat:no-repeat;
+  color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+.brand{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--cap)}
+h1{font-size:38px;line-height:1.15;margin:10px 0 12px}
+h2{font-size:22px;margin:40px 0 14px}
+p{margin:0 0 12px}.lead{font-size:19px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:16px 0}
+ul{margin:0;padding-left:22px}li{margin:6px 0}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 56px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;
+  background:rgba(113,104,243,.25);color:#cfcbff;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.steps>li b{display:block;font-size:19px;margin-bottom:2px}
+.mut{color:var(--mut)}
+.cmd{display:flex;gap:10px;align-items:stretch;margin:12px 0 4px;flex-wrap:wrap}
+.cmd code{flex:1 1 320px;background:#0a0a18;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  font:600 16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#cfcbff;overflow-x:auto;white-space:nowrap}
+button{background-image:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:12px;
+  padding:14px 24px;font:800 16px system-ui,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.1)}button.ok{background:var(--ok);background-image:none;color:#06281f}
+kbd{background:#1f1f3d;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:2px 8px;
+  font:700 15px ui-monospace,Menlo,monospace;color:#e6e3ff;white-space:nowrap}
+.note{border-left:3px solid var(--pri);padding:4px 0 4px 16px;margin:14px 0;color:var(--mut)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:#7d7da3}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">DARTS4ALL</div>
+  <h1>Upgrade für dein Board</h1>
+  <p class="lead">Mit dem Upgrade richtest du dein Board künftig am Handy ein, spielst auch ohne Bildschirm
+  und bekommst neue Versionen von selbst.</p>
+
+  <h2>Das brauchst du</h2>
+  <div class="card">
+    <ul>
+      <li>Dein Board ist eingeschaltet und im Internet.</li>
+      <li>Bildschirm, Tastatur und Maus sind am Board angeschlossen.</li>
+      <li>Deinen Upgrade-Code. Den bekommst du von uns.</li>
+      <li>Das Passwort deines Boards.</li>
+      <li>Etwa 10 Minuten Zeit. In dieser Zeit kannst du nicht spielen.</li>
+    </ul>
+  </div>
+
+  <h2>So geht es</h2>
+  <ol class="steps">
+    <li><b>Öffne diese Seite am Board</b>
+      <span class="mut">Nicht am Handy: Der nächste Schritt muss direkt am Board passieren. Starte dazu am Board den Browser.</span></li>
+    <li><b>Kopiere diese Zeile</b>
+      <div class="cmd"><code id="z">curl -L https://updates.darts4all.net/u | bash</code>
+      <button id="k" type="button">Kopieren</button></div></li>
+    <li><b>Öffne das Terminal</b>
+      <span class="mut">Drücke gleichzeitig <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. Es öffnet sich ein dunkles Fenster.</span></li>
+    <li><b>Füge die Zeile ein und bestätige</b>
+      <span class="mut">Drücke im dunklen Fenster <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>V</kbd> und danach <kbd>Enter</kbd>.</span></li>
+    <li><b>Gib deinen Upgrade-Code ein</b>
+      <span class="mut">Es öffnet sich ein blaues Fenster. Tippe den Code ein und klicke auf „Weiter“. Groß- und Kleinschreibung ist egal.</span></li>
+    <li><b>Gib das Passwort deines Boards ein</b>
+      <span class="mut">Das Board fragt einmal danach, bevor es etwas verändert.</span></li>
+    <li><b>Warte, bis „Fertig!“ erscheint</b>
+      <span class="mut">Das dauert einige Minuten. Bitte das Board nicht ausschalten. Danach startet es von selbst neu.</span></li>
+  </ol>
+
+  <div class="note">Dein WLAN, dein Autodarts-Board und deine Einstellungen bleiben erhalten.</div>
+
+  <h2>Wenn etwas nicht klappt</h2>
+  <div class="card">
+    <ul>
+      <li><b>„Der Code passt nicht“:</b> Tippe ihn noch einmal genau ab. Er hat 16 Zeichen.</li>
+      <li><b>„Keine Verbindung“:</b> Prüfe, ob das Board im Internet ist, und versuche es noch einmal.</li>
+      <li><b>Das Fenster ist verschwunden:</b> Kein Problem, das Upgrade läuft weiter. Warte, bis das Board neu startet.</li>
+      <li><b>Das Upgrade bricht ab:</b> Starte es einfach noch einmal mit derselben Zeile und demselben Code. Es macht dort weiter, wo es aufgehört hat.</li>
+      <li><b>Es klappt trotzdem nicht:</b> Melde dich bei uns und sag uns, was im Fenster steht.</li>
+    </ul>
+  </div>
+
+  <footer>© darts4all · Dieses Upgrade ist nur für Geräte von darts4all bestimmt.</footer>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('k'),z=document.getElementById('z').textContent;
+  function ok(){b.textContent='Kopiert ✓';b.className='ok';setTimeout(function(){b.textContent='Kopieren';b.className='';},2500);}
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(z).then(ok,alt);}else{alt();}
+  });
+  function alt(){var t=document.createElement('textarea');t.value=z;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);}
+})();
+</script>
+</body>
+</html>
