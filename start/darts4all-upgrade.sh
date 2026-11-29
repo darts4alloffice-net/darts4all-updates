@@ -4,7 +4,7 @@
 # Im Terminal geht es auch, eine Zeile:   curl -fsSL <Adresse>/start/darts4all-upgrade.sh | sudo bash
 # Copyright (c) darts4all. Alle Rechte vorbehalten. Nur fuer Geraete von darts4all.
 set -uo pipefail
-BASE="${D4A_START_BASE:-https://raw.githubusercontent.com/darts4alloffice-net/darts4all-updates/main}"; KEYFP="cb4a13092e1d115327570adbf98769d3f508916784b81d8504b4855c778dfb41"; TEST="${D4A_START_TEST:-}"
+BASE="${D4A_START_BASE:-https://updates.darts4all.net}"; KEYFP="cb4a13092e1d115327570adbf98769d3f508916784b81d8504b4855c778dfb41"; TEST="${D4A_START_TEST:-}"
 
 # ---- Fenster-Modus: laeuft als normaler Benutzer. Drei Stufen, jede mit Rueckmeldung an den Kunden:
 # ----   1. eigenes Fenster (Python/GTK)   2. einfache Fenster (yad/zenity)   3. Terminal
