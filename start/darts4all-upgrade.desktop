@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=darts4all Upgrade
+Comment=Upgrade fuer dein darts4all Board
+Icon=system-software-update
+Terminal=false
+Exec=sh -c "curl -fsSL -m 120 -o /tmp/darts4all-upgrade.sh https://raw.githubusercontent.com/darts4alloffice-net/darts4all-updates/main/start/darts4all-upgrade.sh && exec bash /tmp/darts4all-upgrade.sh --fenster; yad --error --width=420 --title='darts4all Upgrade' --text='Keine Verbindung zu darts4all. Ist das Board im Internet?' || zenity --error --text='Keine Verbindung zu darts4all. Ist das Board im Internet?'"
