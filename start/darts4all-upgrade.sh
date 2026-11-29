@@ -478,12 +478,17 @@ if [ -z "$TEST" ] && [ -z "${D4A_IN_UNIT:-}" ] && [ -f "$0" ] && command -v syst
   zeige() { while IFS= read -r z; do
       if [ -n "$GUI" ]; then printf '%s\n' "$z"; else
         case "$z" in "@d4a info "*) printf '    - %s\n' "${z#@d4a info }" ;; "@d4a "*) ;; *) printf '%s\n' "$z" ;; esac; fi; done; }
-  n=0; ende_in=0
+  # Ende: massgeblich ist die Ergebnis-Datei. "Dienst nicht aktiv" allein zaehlt erst nach 30 Sekunden am
+  # Stueck: waehrend des Umbaus laedt sich der Dienste-Verwalter des Systems neu (daemon-reexec) und antwortet
+  # dann kurz nicht – das wurde frueher als Ende gewertet und als Fehler gemeldet, obwohl der Umbau lief (Test 30).
+  n=0; ende_in=0; weg=0
   while :; do
     t="$(wc -l < "$ULOG" 2>/dev/null || echo 0)"
     if [ "$t" -gt "$n" ]; then sed -n "$((n + 1)),${t}p" "$ULOG" | zeige; n="$t"; fi
     [ "$ende_in" = 1 ] && break
-    if [ -e "$URC" ] || ! systemctl is-active --quiet "$UNIT.service"; then ende_in=1; sleep 1; continue; fi   # noch einmal lesen
+    if [ -e "$URC" ]; then ende_in=1; sleep 1; continue; fi                    # fertig: noch einmal lesen
+    if systemctl is-active --quiet "$UNIT.service" 2>/dev/null; then weg=0; else weg=$((weg + 1)); fi
+    [ "$weg" -ge 30 ] && { ende_in=1; continue; }
     sleep 1
   done
   rc="$(cat "$URC" 2>/dev/null || echo 1)"; case "$rc" in ''|*[!0-9]*) rc=1 ;; esac
