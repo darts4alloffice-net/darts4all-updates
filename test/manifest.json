@@ -1,8 +1,8 @@
 {
- "version": "1.0.7",
- "serial": 165,
- "file": "darts4all-board-1.0.7.tar.gz.enc",
- "sha256": "d06a59c42a41193588a0c320bba7f46ae0deff652178154feec0b4eacddfda7b",
- "commit": "d907f2a",
+ "version": "1.0.8",
+ "serial": 167,
+ "file": "darts4all-board-1.0.8.tar.gz.enc",
+ "sha256": "6a68bed2b116f1415b1b501e989bc89eb6ef39f7e9ff7a7d0f5ebb32c06f0be0",
+ "commit": "430a29b",
  "date": "2026-11-30"
 }
